@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker Art Club — покерный клуб при ресторане ART DE VIE</title>
+  <meta name="description" content="Poker Art Club — покерный клуб при ресторане ART DE VIE. Легальный развлекательный покер без денежных ставок: научим новичков, кухня и винная карта ресторана, турниры для компаний. 18+.">
+  <meta name="theme-color" content="#0a0908">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Poker Art Club">
+  <meta property="og:title" content="Poker Art Club — покерный клуб">
+  <meta property="og:description" content="Легальный развлекательный покер при ресторане ART DE VIE. Без денежных ставок. 18+.">
+  <meta property="og:image" content="assets/images/og.jpg?v=4">
+  <meta property="og:image:alt" content="Логотип Poker Art Club">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2">
+
+  <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="assets/images/club-card-420.webp?v=2 420w, assets/images/club-card-643.webp?v=2 643w, assets/images/club-card-1000.webp?v=2 1000w"
+        imagesizes="100vw" fetchpriority="high">
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/vendor/fancybox/fancybox.css">
+  <link rel="stylesheet" href="css/style.css?v=97">
+</head>
+<body>
+  <!-- Масти колоды: SVG, а не символы шрифта (на iOS ♠♥ превращаются в цветные эмодзи) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="suit-spade" viewBox="0 0 100 120"><path d="M50 0C57 17 100 39 100 67c0 17-14 28-29 28-8 0-14-3-18-8 1 12 6 21 15 29H32c9-8 14-17 15-29-4 5-10 8-18 8C14 95 0 84 0 67 0 39 43 17 50 0Z"/></symbol>
+    <symbol id="suit-heart" viewBox="0 0 100 92"><path d="M50 92C20 68 0 50 0 29 0 13 12 0 28 0c10 0 18 5 22 13C54 5 62 0 72 0c16 0 28 13 28 29 0 21-20 39-50 63Z"/></symbol>
+    <symbol id="suit-club" viewBox="0 0 100 118"><circle cx="50" cy="27" r="25"/><circle cx="24" cy="63" r="24"/><circle cx="76" cy="63" r="24"/><path d="M45 56c1 26-3 44-15 60h40C58 100 54 82 55 56Z"/></symbol>
+    <symbol id="suit-diamond" viewBox="0 0 100 124"><path d="M50 0 92 62 50 124 8 62Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Poker Art Club — в начало страницы">
+        <!-- Логотип клиента; заменить улучшенной версией (logo@2x.png / logo.svg), когда будет -->
+        <img src="assets/images/logo.jpeg" width="826" height="330" alt="Poker Art Club" decoding="async">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-toggle__label">Меню</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
+        <ul class="site-nav__list">
+          <li><a href="#about">О клубе</a></li>
+          <li><a href="#afisha">Афиша</a></li>
+          <li><a href="#restaurant">Ресторан</a></li>
+          <li><a href="#gallery">Атмосфера</a></li>
+          <li><a href="#private">Корпоративы</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <a class="site-nav__cta" href="#signup" data-format="Открытый клубный вечер">Записаться на игру</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Заставка: окно в форме пики (♠) на белом экране растёт при прокрутке,
+         затем фото, как сданная карта, встаёт на место в главном экране.
+         Включается из js/main.js (класс is-on); без JS и при «уменьшении движения» её нет. -->
+    <div class="intro" data-intro>
+      <div class="intro__stage">
+
+        <!-- 1. Главный экран -->
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__grid">
+            <div class="hero__text">
+              <div class="hero__head" data-intro-fade>
+                <h1 class="hero__title" id="hero-title" lang="en" translate="no">Poker Art Club</h1>
+              </div>
+              <div class="hero__foot" data-intro-fade>
+                <p class="hero__slogan">Пространство, где карты и&nbsp;роли&nbsp;— это лишь повод для блестящей беседы, а&nbsp;игра&nbsp;— высшая форма искусства</p>
+                <div class="hero__actions">
+                  <a class="btn btn--dark" href="#signup" data-format="Открытый клубный вечер">Записаться на игру</a>
+                  <a class="text-link" href="#afisha">Смотреть афишу</a>
+                </div>
+                <p class="hero__legal">
+                  <span class="age-mark" aria-label="Возрастное ограничение 18 плюс">18+</span>
+                  Легальный развлекательный покер. Без денежных ставок.
+                </p>
+              </div>
+            </div>
+            <figure class="hero__card">
+              <!-- Фон всего баннера. Сгенерированное фото (Codex), исходник club-card-source.png; заменить съёмкой клуба -->
+              <img src="assets/images/club-card-643.webp?v=2"
+                   srcset="assets/images/club-card-420.webp?v=2 420w, assets/images/club-card-643.webp?v=2 643w, assets/images/club-card-1000.webp?v=2 1000w"
+                   sizes="100vw" width="1000" height="1400" fetchpriority="high" decoding="async"
+                   alt="Рука приподнимает уголок карт на зелёном сукне, видна карта туз пик, рядом фишки">
+            </figure>
+          </div>
+        </section>
+
+        <div class="intro__veil" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- 2. О клубе (композиция по референсу, тексты из «САЙТ ПОКЕР.docx», блок 2; преимущества — формулировки из блоков 1 и 6) -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <figure class="about__media" data-reveal>
+          <!-- PLACEHOLDER: стоковое фото (Unsplash), заменить съёмкой зала с покерным столом -->
+          <img src="assets/images/about-wide-720.webp"
+               srcset="assets/images/about-wide-720.webp 720w, assets/images/about-wide-1220.webp 1220w"
+               sizes="(min-width: 960px) 56vw, 100vw" width="1223" height="815" loading="lazy" decoding="async"
+               alt="Зал ресторана: столы с белыми скатертями, бокалы и тёмные кресла">
+        </figure>
+        <div class="about__text" data-reveal>
+          <p class="about__kicker">О клубе</p>
+          <h2 class="about__title" id="about-title" lang="en" translate="no">Poker Art Club</h2>
+          <p class="about__body">В&nbsp;клубе «<span lang="en" translate="no">Poker Art Club</span>» деньги остаются за&nbsp;порогом. Единственный капитал, который вы можете преумножить за&nbsp;столом&nbsp;— это ваша репутация, турнирные очки и&nbsp;уважение соперников. Никогда не&nbsp;играли в&nbsp;покер? Приходите, научим и&nbsp;превратим вас в&nbsp;опытного игрока.</p>
+          <ul class="about__features" role="list">
+            <li><svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z"/><path d="M12 18v4"/></svg><span>Легальный покер без денежных ставок</span></li>
+            <li><svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M20 16a8 8 0 1 0-16 0"/><path d="M12 4v4"/><path d="M10 4h4"/></svg><span>Кухня и&nbsp;винная карта ART&nbsp;DE&nbsp;VIE</span></li>
+            <li><svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Профессиональные столы</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Афиша клуба (по референсу заказчика): слева заголовок и стрелки, справа лента карточек событий.
+         Реальных дат пока нет («САЙТ ПОКЕР.docx»: «афиша здесь позже») — карточки описывают форматы клуба из документа:
+         открытый вечер (1500 ₽, FAQ), корпоратив (блок 9), брифинг для новичков (FAQ).
+         Новое событие = копия <li class="event">: дата в .event__when (например «25 янв, сб · 19:00»), название, текст, картинка. -->
+    <section class="afisha" id="afisha" aria-labelledby="afisha-title">
+      <div class="afisha__inner">
+        <div class="afisha__head">
+          <p class="afisha__kicker">Ближайшие события</p>
+          <h2 class="afisha__title" id="afisha-title">Афиша клуба</h2>
+          <div class="afisha__nav">
+            <button class="afisha__btn sbtn" type="button" data-dir="-1" aria-label="Предыдущие события"><svg class="sbtn__ico sbtn__ico--prev" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#suit-spade"/></svg></button>
+            <button class="afisha__btn sbtn" type="button" data-dir="1" aria-label="Следующие события"><svg class="sbtn__ico sbtn__ico--next" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#suit-spade"/></svg></button>
+          </div>
+        </div>
+        <ul class="afisha__track" role="list">
+          <li class="event">
+            <!-- Картинку сделает Codex: assets/images/event-open-960.webp и -560.webp (сейчас временная копия) -->
+            <img class="event__img" src="assets/images/event-open-560.webp" srcset="assets/images/event-open-560.webp 560w, assets/images/event-open-960.webp 960w"
+                 sizes="(min-width: 1024px) 34vw, 86vw" width="960" height="600" loading="lazy" decoding="async" alt="">
+            <div class="event__body">
+              <p class="event__when">Дата — по записи</p>
+              <h3 class="event__title">Открытый клубный вечер</h3>
+              <p class="event__text">Дружеский турнир для всех гостей, 1500&nbsp;₽ с&nbsp;персоны</p>
+            </div>
+            <a class="event__link" href="#signup" data-format="Открытый клубный вечер" aria-label="Записаться на игру: Открытый клубный вечер">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="event">
+            <!-- Картинку сделает Codex: assets/images/event-private-960.webp и -560.webp (сейчас временная копия) -->
+            <img class="event__img" src="assets/images/event-private-560.webp" srcset="assets/images/event-private-560.webp 560w, assets/images/event-private-960.webp 960w"
+                 sizes="(min-width: 1024px) 34vw, 86vw" width="960" height="600" loading="lazy" decoding="async" alt="">
+            <div class="event__body">
+              <p class="event__when">В удобный вам день</p>
+              <h3 class="event__title">Корпоратив</h3>
+              <p class="event__text">Спортивный турнир для вашей компании на&nbsp;базе ART&nbsp;DE&nbsp;VIE</p>
+            </div>
+            <a class="event__link" href="#signup" data-format="Корпоратив" aria-label="Записаться на игру: Корпоратив">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="event">
+            <!-- Картинку сделает Codex: assets/images/event-first-960.webp и -560.webp (сейчас временная копия) -->
+            <img class="event__img" src="assets/images/event-first-560.webp" srcset="assets/images/event-first-560.webp 560w, assets/images/event-first-960.webp 960w"
+                 sizes="(min-width: 1024px) 34vw, 86vw" width="960" height="600" loading="lazy" decoding="async" alt="">
+            <div class="event__body">
+              <p class="event__when">Перед каждым вечером</p>
+              <h3 class="event__title">Первая игра</h3>
+              <p class="event__text">Крупье проведёт брифинг: за&nbsp;15&nbsp;минут вы разберётесь в&nbsp;правилах</p>
+            </div>
+            <a class="event__link" href="#signup" data-format="Открытый клубный вечер" aria-label="Записаться на игру: Первая игра">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Почему выбирают нас: пять настоящих карт классической колоды веером на тёмном сукне.
+         Лицо — оригинальное изображение карты; на обороте — название и текст заказчика («САЙТ ПОКЕР.docx», блок 6).
+         Переворот: наведение (мышь), нажатие (телефон), Enter/пробел (клавиатура).
+         Изображения карт: Webisso/playing-cards (MIT) на основе Vector Playing Cards Byron Knoll (public domain),
+         см. assets/images/cards/LICENSE.txt.
+         СОГЛАСОВАТЬ с заказчиком: «Абсолютная легальность и ноль рисков» — абсолютное утверждение;
+         карты 1, 3, 5 — тексты по правкам заказчика 02.12.2026. -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="why__inner">
+        <header class="why__head">
+          <h2 class="why__title" id="why-title"><span lang="fr">Pourquoi</span> <span lang="en" translate="no">Poker&nbsp;Art&nbsp;Club</span>?</h2>
+          <p class="why__sub">Почему выбирают нас</p>
+        </header>
+        <ul class="why__hand" role="list" data-reveal aria-label="Пять преимуществ клуба">
+          <li class="rc rc--black" style="--i:0">
+            <div class="rc__body">
+              <div class="rc__face rc__face--front">
+                <img src="assets/images/cards/ace-spades-300.webp" srcset="assets/images/cards/ace-spades-300.webp 300w, assets/images/cards/ace-spades-500.webp 500w"
+                     sizes="(min-width: 960px) 240px, 62vw" width="500" height="726" loading="lazy" decoding="async" alt="Туз пик">
+              </div>
+              <div class="rc__face rc__face--back" id="why-card-0">
+                <span class="rc__idx rc__idx--tl" aria-hidden="true"><span class="rc__rank">A</span><svg class="rc__isuit" focusable="false"><use href="#suit-spade"/></svg></span>
+                <span class="rc__idx rc__idx--br" aria-hidden="true"><span class="rc__rank">A</span><svg class="rc__isuit" focusable="false"><use href="#suit-spade"/></svg></span>
+                <div class="rc__note">
+                  <h3 class="rc__title">Абсолютная легальность и&nbsp;ноль рисков</h3>
+                  <p class="rc__text">Мы играем исключительно на&nbsp;спортивный интерес и&nbsp;репутационные очки. Проиграть здесь можно лишь покерфейс. Никаких ставок, лишь удовольствие от&nbsp;вечера в&nbsp;хорошей компании. <span lang="fr">C’est la vie!</span></p>
+                </div>
+              </div>
+            </div>
+            <button class="rc__hit" type="button" aria-pressed="false" aria-controls="why-card-0">
+              <span class="visually-hidden">Перевернуть карту «Туз пик»</span>
+            </button>
+          </li>
+          <li class="rc rc--red" style="--i:1">
+            <div class="rc__body">
+              <div class="rc__face rc__face--front">
+                <img src="assets/images/cards/king-hearts-300.webp" srcset="assets/images/cards/king-hearts-300.webp 300w, assets/images/cards/king-hearts-500.webp 500w"
+                     sizes="(min-width: 960px) 240px, 62vw" width="500" height="726" loading="lazy" decoding="async" alt="Король червей">
+              </div>
+              <div class="rc__face rc__face--back" id="why-card-1">
+                <span class="rc__idx rc__idx--tl" aria-hidden="true"><span class="rc__rank">K</span><svg class="rc__isuit" focusable="false"><use href="#suit-heart"/></svg></span>
+                <span class="rc__idx rc__idx--br" aria-hidden="true"><span class="rc__rank">K</span><svg class="rc__isuit" focusable="false"><use href="#suit-heart"/></svg></span>
+                <div class="rc__note">
+                  <h3 class="rc__title">Искусство жить со&nbsp;вкусом</h3>
+                  <p class="rc__text">Мы объединили азарт спортивного покера с&nbsp;расслабленной эстетикой <span lang="fr">art de vivre</span>&nbsp;— французского искусства жить со&nbsp;вкусом.</p>
+                </div>
+              </div>
+            </div>
+            <button class="rc__hit" type="button" aria-pressed="false" aria-controls="why-card-1">
+              <span class="visually-hidden">Перевернуть карту «Король червей»</span>
+            </button>
+          </li>
+          <li class="rc rc--black" style="--i:2">
+            <div class="rc__body">
+              <div class="rc__face rc__face--front">
+                <img src="assets/images/cards/queen-clubs-300.webp" srcset="assets/images/cards/queen-clubs-300.webp 300w, assets/images/cards/queen-clubs-500.webp 500w"
+                     sizes="(min-width: 960px) 240px, 62vw" width="500" height="726" loading="lazy" decoding="async" alt="Дама треф">
+              </div>
+              <div class="rc__face rc__face--back" id="why-card-2">
+                <span class="rc__idx rc__idx--tl" aria-hidden="true"><span class="rc__rank">Q</span><svg class="rc__isuit" focusable="false"><use href="#suit-club"/></svg></span>
+                <span class="rc__idx rc__idx--br" aria-hidden="true"><span class="rc__rank">Q</span><svg class="rc__isuit" focusable="false"><use href="#suit-club"/></svg></span>
+                <div class="rc__note">
+                  <h3 class="rc__title">Гастрономия ART&nbsp;DE&nbsp;VIE</h3>
+                  <p class="rc__text">Изысканная кухня и&nbsp;винная карта ресторана интегрированы в&nbsp;игру. Играть с&nbsp;бокалом хорошего бордо гораздо приятнее, проверено.</p>
+                </div>
+              </div>
+            </div>
+            <button class="rc__hit" type="button" aria-pressed="false" aria-controls="why-card-2">
+              <span class="visually-hidden">Перевернуть карту «Дама треф»</span>
+            </button>
+          </li>
+          <li class="rc rc--red" style="--i:3">
+            <div class="rc__body">
+              <div class="rc__face rc__face--front">
+                <img src="assets/images/cards/jack-diamonds-300.webp" srcset="assets/images/cards/jack-diamonds-300.webp 300w, assets/images/cards/jack-diamonds-500.webp 500w"
+                     sizes="(min-width: 960px) 240px, 62vw" width="500" height="726" loading="lazy" decoding="async" alt="Валет бубен">
+              </div>
+              <div class="rc__face rc__face--back" id="why-card-3">
+                <span class="rc__idx rc__idx--tl" aria-hidden="true"><span class="rc__rank">J</span><svg class="rc__isuit" focusable="false"><use href="#suit-diamond"/></svg></span>
+                <span class="rc__idx rc__idx--br" aria-hidden="true"><span class="rc__rank">J</span><svg class="rc__isuit" focusable="false"><use href="#suit-diamond"/></svg></span>
+                <div class="rc__note">
+                  <h3 class="rc__title">Полное погружение</h3>
+                  <p class="rc__text">Профессиональные столы с&nbsp;премиальным сукном, тяжелые фишки, камерная атмосфера с&nbsp;правильным светом, харизматичные ведущие, которые мягко обучат новичков и&nbsp;не&nbsp;дадут заскучать акулам покера.</p>
+                </div>
+              </div>
+            </div>
+            <button class="rc__hit" type="button" aria-pressed="false" aria-controls="why-card-3">
+              <span class="visually-hidden">Перевернуть карту «Валет бубен»</span>
+            </button>
+          </li>
+          <li class="rc rc--black" style="--i:4">
+            <div class="rc__body">
+              <div class="rc__face rc__face--front">
+                <img src="assets/images/cards/10-spades-300.webp" srcset="assets/images/cards/10-spades-300.webp 300w, assets/images/cards/10-spades-500.webp 500w"
+                     sizes="(min-width: 960px) 240px, 62vw" width="500" height="726" loading="lazy" decoding="async" alt="Десятка пик">
+              </div>
+              <div class="rc__face rc__face--back" id="why-card-4">
+                <span class="rc__idx rc__idx--tl" aria-hidden="true"><span class="rc__rank">10</span><svg class="rc__isuit" focusable="false"><use href="#suit-spade"/></svg></span>
+                <span class="rc__idx rc__idx--br" aria-hidden="true"><span class="rc__rank">10</span><svg class="rc__isuit" focusable="false"><use href="#suit-spade"/></svg></span>
+                <div class="rc__note">
+                  <h3 class="rc__title">Безупречный сервис и&nbsp;парковка</h3>
+                  <p class="rc__text">Никакой суеты мегаполиса: ваш автомобиль ждет парковка у&nbsp;входа.</p>
+                </div>
+              </div>
+            </div>
+            <button class="rc__hit" type="button" aria-pressed="false" aria-controls="why-card-4">
+              <span class="visually-hidden">Перевернуть карту «Десятка пик»</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Ресторан ART DE VIE: журнальная полоса (фото слева, текст справа) и зона меню под ней.
+         Тексты — из «САЙТ ПОКЕР.docx»: Кодекс клуба, принцип 2; вопрос «Сколько стоит вечер?».
+         Меню: assets/menu/art-de-vie-menu.pdf (с артдеви.рф/menu.pdf, файл 2020 г. — цены подтвердить у заказчика);
+         фото раздела — из материалов заказчика (assets/images/menu). -->
+    <section class="resto" id="restaurant" aria-labelledby="resto-title">
+      <div class="resto__inner">
+        <figure class="resto__photo resto__photo--main" data-reveal>
+          <!-- Фото ресторана ART DE VIE (материалы заказчика, assets/images/menu/IMG_2311.JPG) -->
+          <img src="assets/images/dishes/resto-main-720.webp"
+               srcset="assets/images/dishes/resto-main-720.webp 720w, assets/images/dishes/resto-main-1200.webp 1200w"
+               sizes="(min-width: 960px) 44vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async"
+               alt="Десерт ресторана ART DE VIE: чизкейк с карамельным кружевом и миндалём">
+        </figure>
+        <div class="resto__text" data-reveal>
+          <p class="resto__kicker" lang="fr">L'Art de Vivre</p>
+          <h2 class="resto__title" id="resto-title">Ресторан ART&nbsp;DE&nbsp;VIE</h2>
+          <blockquote class="resto__quote">
+            <p>Смакуйте авторскую кухню, наслаждайтесь прекрасными напитками от&nbsp;заведения и&nbsp;цените общество друг друга.</p>
+            <footer>Кодекс <span lang="en" translate="no">Poker Art Club</span>, принцип <span lang="fr">«L'Art&nbsp;de&nbsp;Vivre»</span></footer>
+          </blockquote>
+          <p class="resto__note">Заказ по&nbsp;меню и&nbsp;барной карте ART&nbsp;DE&nbsp;VIE оплачивается отдельно по&nbsp;вашему вкусу.</p>
+          <a class="btn btn--dark resto__btn" href="assets/menu/art-de-vie-menu.pdf" target="_blank" rel="noopener">Посмотреть меню<span class="visually-hidden"> (PDF, откроется в новой вкладке)</span></a>
+        </div>
+        <figure class="resto__photo resto__photo--side">
+          <!-- Фото ресторана ART DE VIE (материалы заказчика, assets/images/menu/IMG_2262.JPG) -->
+          <img src="assets/images/dishes/resto-side-420.webp"
+               srcset="assets/images/dishes/resto-side-420.webp 420w, assets/images/dishes/resto-side-720.webp 720w"
+               sizes="(min-width: 960px) 20vw, 50vw" width="720" height="900" loading="lazy" decoding="async"
+               alt="Десерт ресторана ART DE VIE: торт «Наполеон» с ягодным соусом">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Галерея «Атмосфера» (оформление по quantum.moscow: заголовок по центру, лента крупных фото
+         со скруглением, непрерывно плывёт; пауза при наведении; при «уменьшить движение» — стоит). «САЙТ ПОКЕР.docx», блок 8. Фото — материалы заказчика (assets/images/menu),
+         уменьшенные копии в assets/images/gallery. Лента — Swiper 11 (MIT), просмотр — Fancybox 5
+         (лицензия Fancyapps: для коммерческого сайта нужна платная лицензия, см. assets/vendor/fancybox/LICENSE.md). -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery__inner">
+        <h2 class="gallery__title" id="gallery-title">Атмосфера</h2>
+      </div>
+      <div class="swiper gallery__swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-1-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-1-restored-thumb.webp" width="1200" height="764" srcset="assets/images/gallery/interior-1-restored-thumb.webp 1200w, assets/images/gallery/interior-1-restored-full.webp 1572w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Зал ресторана ART DE VIE: столы у окна, бархатные кресла, резной буфет">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-2-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-2-restored-thumb.webp" width="1200" height="764" srcset="assets/images/gallery/interior-2-restored-thumb.webp 1200w, assets/images/gallery/interior-2-restored-full.webp 1572w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Сервированный стол у окна с клеткой-декором и бархатными креслами">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-3-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-3-restored-thumb.webp" width="1200" height="764" srcset="assets/images/gallery/interior-3-restored-thumb.webp 1200w, assets/images/gallery/interior-3-restored-full.webp 1572w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Общий вид зала: красные бархатные кресла, люстры, панорамные окна">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-mid">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-4-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-4-restored-thumb.webp" width="1200" height="765" srcset="assets/images/gallery/interior-4-restored-thumb.webp 1200w, assets/images/gallery/interior-4-restored-full.webp 1571w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Зал с круглыми столами на зелёных скатертях и баром в глубине">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-wide">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-5-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-5-restored-thumb.webp" width="1200" height="764" srcset="assets/images/gallery/interior-5-restored-thumb.webp 1200w, assets/images/gallery/interior-5-restored-full.webp 1572w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Резные тёмные панели, буфет и стол в зелёной скатерти">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <!-- Фото ART DE VIE: восстановленная версия; исходник сохранён в gallery/src -->
+              <a class="gallery__link" href="assets/images/gallery/interior-6-restored-full.webp" data-fancybox="gallery" data-caption="Зал ресторана ART DE VIE">
+                <img src="assets/images/gallery/interior-6-restored-thumb.webp" width="1200" height="764" srcset="assets/images/gallery/interior-6-restored-thumb.webp 1200w, assets/images/gallery/interior-6-restored-full.webp 1572w" sizes="(max-width: 600px) 340px, 580px" loading="lazy" decoding="async" alt="Барная стойка у кирпичной стены с часами и печью">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <!-- иллюстрация: сгенерирует Codex, это не фото ART DE VIE (сейчас временный кадр) -->
+              <a class="gallery__link" href="assets/images/gallery/poker-1-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/poker-1-thumb.webp" width="960" height="640" loading="lazy" decoding="async" alt="Покерный стол в зале">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <!-- иллюстрация: сгенерирует Codex, это не фото ART DE VIE (сейчас временный кадр) -->
+              <a class="gallery__link" href="assets/images/gallery/poker-2-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/poker-2-thumb.webp" width="960" height="640" loading="lazy" decoding="async" alt="Фишки и карты на покерном столе">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <!-- иллюстрация: сгенерирует Codex, это не фото ART DE VIE (сейчас временный кадр) -->
+              <a class="gallery__link" href="assets/images/gallery/poker-3-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/poker-3-thumb.webp" width="959" height="640" loading="lazy" decoding="async" alt="Рука приподнимает карту на сукне">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-mid">
+              <!-- иллюстрация: сгенерирует Codex, это не фото ART DE VIE (сейчас временный кадр) -->
+              <a class="gallery__link" href="assets/images/gallery/mood-1-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/mood-1-thumb.webp" width="960" height="640" loading="lazy" decoding="async" alt="Атмосфера клубного вечера">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-wide">
+              <!-- иллюстрация: сгенерирует Codex, это не фото ART DE VIE (сейчас временный кадр) -->
+              <a class="gallery__link" href="assets/images/gallery/mood-2-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/mood-2-thumb.webp" width="960" height="640" loading="lazy" decoding="async" alt="Вечер в клубе: фишки и бокалы">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <a class="gallery__link" href="assets/images/gallery/drinks-full.webp" data-fancybox="gallery" data-caption="Напитки">
+                <img src="assets/images/gallery/drinks-thumb.webp" width="1138" height="640" loading="lazy" decoding="async" alt="Напитки на подносе">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <a class="gallery__link" href="assets/images/gallery/pizza-full.webp" data-fancybox="gallery" data-caption="Пицца">
+                <img src="assets/images/gallery/pizza-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Пицца с рукколой и вялеными томатами">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <a class="gallery__link" href="assets/images/gallery/duck-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/duck-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Горячее блюдо ресторана ART DE VIE">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <a class="gallery__link" href="assets/images/gallery/carpaccio-full.webp" data-fancybox="gallery" data-caption="Карпаччо">
+                <img src="assets/images/gallery/carpaccio-thumb.webp" width="853" height="640" loading="lazy" decoding="async" alt="Карпаччо из говядины">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-mid">
+              <a class="gallery__link" href="assets/images/gallery/tarts-full.webp" data-fancybox="gallery" data-caption="Тарталетки">
+                <img src="assets/images/gallery/tarts-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Тарталетки с ягодами и безе">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-wide">
+              <a class="gallery__link" href="assets/images/gallery/seafood-full.webp" data-fancybox="gallery" data-caption="Паста с морепродуктами">
+                <img src="assets/images/gallery/seafood-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Паста с морепродуктами в глиняной посуде">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <a class="gallery__link" href="assets/images/gallery/napoleon-full.webp" data-fancybox="gallery" data-caption="Торт «Наполеон»">
+                <img src="assets/images/gallery/napoleon-thumb.webp" width="853" height="640" loading="lazy" decoding="async" alt="Торт «Наполеон» и ягодный напиток у бара">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <a class="gallery__link" href="assets/images/gallery/fish-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/fish-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Рыба с лимоном и овощами">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <a class="gallery__link" href="assets/images/gallery/burrata-full.webp" data-fancybox="gallery" data-caption="Буратта фермерская">
+                <img src="assets/images/gallery/burrata-thumb.webp" width="853" height="640" loading="lazy" decoding="async" alt="Буратта с томатами">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-sq">
+              <a class="gallery__link" href="assets/images/gallery/burger-full.webp" data-fancybox="gallery" data-caption="Бургер">
+                <img src="assets/images/gallery/burger-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Бургер из мраморного мяса">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-mid">
+              <a class="gallery__link" href="assets/images/gallery/black-rice-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/black-rice-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Блюдо на чёрном рисе">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-wide">
+              <a class="gallery__link" href="assets/images/gallery/pasta-full.webp" data-fancybox="gallery" data-caption="Паста">
+                <img src="assets/images/gallery/pasta-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Паста с базиликом">
+              </a>
+            </div>
+            <div class="swiper-slide gallery__slide gallery__slide--w-tall">
+              <a class="gallery__link" href="assets/images/gallery/duck-breast-full.webp" data-fancybox="gallery">
+                <img src="assets/images/gallery/duck-breast-thumb.webp" width="800" height="533" loading="lazy" decoding="async" alt="Утиная грудка с соусом">
+              </a>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Корпоративы («САЙТ ПОКЕР.docx», блок 9; «Карт Нуар» → Poker Art Club).
+         Фото справа на всю высоту блока, текст слева. Фото private-salon-*.webp — иллюстрация (сгенерирована Codex
+         в стиле настоящего интерьера ART DE VIE), не фотография ресторана. -->
+    <section class="private" id="private" aria-labelledby="private-title">
+      <figure class="private__photo" data-reveal>
+        <img src="assets/images/private-salon-720.webp"
+             srcset="assets/images/private-salon-720.webp 720w, assets/images/private-salon-1200.webp 1200w"
+             sizes="(min-width: 960px) 46vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async"
+             alt="Зал для игры: покерный стол с зелёным сукном, фишки и бархатные кресла">
+      </figure>
+      <div class="private__inner">
+        <div class="private__text" data-reveal>
+          <h2 class="private__title" id="private-title">Корпоративы в&nbsp;<span lang="en" translate="no">Poker&nbsp;Art&nbsp;Club</span></h2>
+          <p class="private__sub">ваш личный парижский салон</p>
+          <p class="private__lead">Хотите устроить день рождения, корпоратив или отдохнуть с&nbsp;друзьями? В&nbsp;<span lang="en" translate="no">Poker Art Club</span> на&nbsp;базе ресторана ART&nbsp;DE&nbsp;VIE мы организуем спортивный турнир специально для вашей компании.</p>
+          <ul class="private__occasions" role="list" aria-label="Поводы">
+            <li>День рождения</li>
+            <li>Корпоратив</li>
+            <li>Турнир для компании</li>
+          </ul>
+          <p class="private__body">Никаких денежных ставок&nbsp;— только чистый азарт, тонкая психология, изысканная кухня ART&nbsp;DE&nbsp;VIE и&nbsp;профессиональные ведущие, которые сделают игру увлекательной даже для тех, кто путает флеш с&nbsp;фулл-хаусом. Вы приносите повод и&nbsp;хорошую компанию&nbsp;— мы берем на&nbsp;себя атмосферу и&nbsp;идеальный сервис.</p>
+          <p class="private__suits" aria-hidden="true">
+            <svg><use href="#suit-spade"/></svg><svg class="is-red"><use href="#suit-heart"/></svg><svg><use href="#suit-club"/></svg><svg class="is-red"><use href="#suit-diamond"/></svg>
+          </p>
+          <div class="private__final">
+            <p class="private__closing">Ваш вечер, ваши правила. Сдаем карты?</p>
+            <a class="btn btn--dark private__btn" href="#signup" data-format="Корпоратив">Обсудить игру</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Отзывы («САЙТ ПОКЕР.docx», блок 10: «потом»). Слайдер Swiper; оценка — мини-карты вместо звёзд.
+         Отзывы добавляются в REVIEWS в js/main.js — только реальные. Пока данных нет, показана одна строка. -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews__inner">
+        <div class="reviews__head">
+          <div>
+            <p class="reviews__kicker">Гости о&nbsp;клубе</p>
+            <h2 class="reviews__title" id="reviews-title">Отзывы</h2>
+          </div>
+          <div class="reviews__nav" hidden>
+            <button class="reviews__btn sbtn reviews__prev" type="button" aria-label="Предыдущие отзывы"><svg class="sbtn__ico sbtn__ico--prev" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#suit-spade"/></svg></button>
+            <button class="reviews__btn sbtn reviews__next" type="button" aria-label="Следующие отзывы"><svg class="sbtn__ico sbtn__ico--next" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#suit-spade"/></svg></button>
+          </div>
+        </div>
+        <div class="swiper reviews__swiper" hidden>
+          <div class="swiper-wrapper"></div>
+        </div>
+        <p class="reviews__empty">Здесь появятся отзывы гостей клуба.</p>
+      </div>
+    </section>
+
+    <!-- 11. Кодекс клуба («САЙТ ПОКЕР.docx», блок 11; «КАРТ НУАР»/CARTE NOIRE → Poker Art Club, эмодзи убраны).
+         Официальные документы и оферта — внизу сайта под кнопкой «Документы» (подвал, будет позже, как на сайте ГТО). -->
+    <section class="codex" id="codex" aria-labelledby="codex-title">
+      <div class="codex__inner">
+        <div class="codex__aside">
+        <header class="codex__intro">
+          <p class="codex__brand"><span lang="en" translate="no">Poker Art Club</span> × ART&nbsp;DE&nbsp;VIE</p>
+          <p class="codex__kind">Клуб интеллектуальных игр</p>
+          <h2 class="codex__title" id="codex-title">Кодекс клуба</h2>
+          <p class="codex__lead">Добро пожаловать в&nbsp;пространство, где карты и&nbsp;роли&nbsp;— это лишь повод для блестящей беседы, а&nbsp;игра&nbsp;— высшая форма искусства. Чтобы наши вечера приносили исключительно удовольствие, в&nbsp;клубе действуют пять незыблемых правил:</p>
+        </header>
+        </div>
+        <ol class="codex__rules" role="list">
+            <li class="rule">
+              <p class="rule__n" aria-hidden="true">01<svg class="rule__suit"><use href="#suit-spade"/></svg></p>
+              <div class="rule__body">
+                <h3 class="rule__title"><span class="visually-hidden">Правило 1. </span>Валюта клуба&nbsp;— ваш интеллект</h3>
+                <p>В&nbsp;<span lang="en" translate="no">Poker Art Club</span> деньги остаются за&nbsp;порогом. Единственный капитал, который вы можете преумножить за&nbsp;столом&nbsp;— это ваша репутация, турнирные очки и&nbsp;уважение соперников. Любые споры и&nbsp;пари на&nbsp;реальные деньги строго запрещены.</p>
+              </div>
+            </li>
+            <li class="rule">
+              <p class="rule__n" aria-hidden="true">02<svg class="rule__suit is-red"><use href="#suit-heart"/></svg></p>
+              <div class="rule__body">
+                <h3 class="rule__title"><span class="visually-hidden">Правило 2. </span>Принцип «<span lang="fr">L'Art de Vivre</span>» (Искусство жить)</h3>
+                <p>Мы собираемся в&nbsp;кафе «ART DE VIE» не&nbsp;ради сухого математического подсчета, а&nbsp;ради удовольствия. Смакуйте авторскую кухню, наслаждайтесь прекрасными напитками от&nbsp;заведения и&nbsp;цените общество друг друга. Безупречная выдержка обязательна во&nbsp;время партии, но&nbsp;улыбка&nbsp;— до&nbsp;и&nbsp;после неё.</p>
+              </div>
+            </li>
+            <li class="rule">
+              <p class="rule__n" aria-hidden="true">03<svg class="rule__suit"><use href="#suit-club"/></svg></p>
+              <div class="rule__body">
+                <h3 class="rule__title"><span class="visually-hidden">Правило 3. </span>Французская вежливость и&nbsp;тишина</h3>
+                <p>Уважение к&nbsp;сопернику&nbsp;— закон клуба.</p><ul class="rule__list" role="list"><li>Внимательно следите за&nbsp;ходом игры и&nbsp;не&nbsp;задерживайте партию.</li><li>Воздержитесь от&nbsp;критики чужих решений и&nbsp;подсказок («советы зрителей» караются строгим взглядом судьи-координатора).</li><li>Телефон у&nbsp;стола переводится в&nbsp;беззвучный режим, чтобы не&nbsp;разрушать магию момента.</li></ul>
+              </div>
+            </li>
+            <li class="rule">
+              <p class="rule__n" aria-hidden="true">04<svg class="rule__suit is-red"><use href="#suit-diamond"/></svg></p>
+              <div class="rule__body">
+                <h3 class="rule__title"><span class="visually-hidden">Правило 4. </span>Слово джентльмена (и&nbsp;леди)</h3>
+                <p>В&nbsp;интеллектуальной игре, как и&nbsp;в&nbsp;высшем обществе, слово имеет вес. Если вы озвучили свое решение в&nbsp;партии («Чек», «Колл», «Пас» или «Повышение»)&nbsp;— оно считается окончательным и&nbsp;изменению не&nbsp;подлежит. Истинный стиль&nbsp;— в&nbsp;твердости выбранной стратегии.</p>
+              </div>
+            </li>
+            <li class="rule">
+              <p class="rule__n" aria-hidden="true">05<svg class="rule__suit"><use href="#suit-spade"/></svg></p>
+              <div class="rule__body">
+                <h3 class="rule__title"><span class="visually-hidden">Правило 5. </span>Элегантность во&nbsp;всём</h3>
+                <p>Атмосфера <span lang="en" translate="no">Poker Art Club</span> создается каждым из&nbsp;нас. Мы поддерживаем аккуратный и&nbsp;элегантный стиль в&nbsp;одежде (<span lang="en">Smart Casual</span>), бережно относимся к&nbsp;картам, маскам и&nbsp;фишкам и&nbsp;всегда благодарим соперника за&nbsp;красивую партию, независимо от&nbsp;того, кому достался триумф в&nbsp;финале.</p>
+              </div>
+            </li>
+        </ol>
+        <p class="codex__legal">
+          <span class="age-mark" aria-label="Возрастное ограничение 18 плюс">18+</span>
+          <span>Вечера клуба <span lang="en" translate="no">Poker Art Club</span> носят исключительно дружеский, культурно-досуговый характер и&nbsp;не&nbsp;предполагают денежных ставок или призовых фондов. Демонстрационные фишки являются собственностью Клуба и&nbsp;не&nbsp;имеют денежного номинала. Возрастное ограничение: 18+. Записываясь на&nbsp;игру, вы подтверждаете, что вам исполнилось 18&nbsp;лет и&nbsp;что вы ознакомились с&nbsp;правилами клуба и&nbsp;публичной офертой. Договор заключается в&nbsp;клубе: акцептом оферты является подпись в&nbsp;документе о&nbsp;регистрации участников и&nbsp;получение клубного браслета. Ознакомиться с&nbsp;документами и&nbsp;офертой можно в&nbsp;разделе <a href="#documents">«Документы»</a> внизу сайта.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Ваши частые вопросы («САЙТ ПОКЕР.docx»: вместо блока 4 «Игровые форматы»; «Карт Нуар» → Poker Art Club).
+         Аккордеон на <details>, плавное раскрытие — CSS; разметка FAQPage для поисковиков. -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <h2 class="faq__title" id="faq-title">Ваши частые вопросы</h2>
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary class="faq__q"><span class="faq__n" aria-hidden="true">01</span><span class="faq__q-text">У вас азартные игры? На&nbsp;деньги? Это легально?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Вечера клуба <span lang="en" translate="no">Poker Art Club</span> носят исключительно дружеский, культурно-досуговый характер и&nbsp;не&nbsp;предполагают денежных ставок или призовых фондов. Демонстрационные фишки являются собственностью Клуба и&nbsp;не&nbsp;имеют денежного номинала. Возрастное ограничение: 18+. Записываясь на&nbsp;игру, вы подтверждаете, что вам исполнилось 18&nbsp;лет и&nbsp;что вы ознакомились с&nbsp;правилами клуба и&nbsp;публичной офертой. Договор заключается в&nbsp;клубе: акцептом оферты является подпись в&nbsp;документе о&nbsp;регистрации участников и&nbsp;получение клубного браслета. Ознакомиться с&nbsp;документами и&nbsp;офертой можно в&nbsp;разделе <a href="#documents">«Документы»</a> внизу сайта.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span class="faq__n" aria-hidden="true">02</span><span class="faq__q-text">Я не&nbsp;умею играть в&nbsp;покер. Можно записаться на&nbsp;игру?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p><span lang="fr">C’est magnifique!</span> Вы&nbsp;— наш идеальный гость. Говорят, новичкам везет, а&nbsp;опытным игрокам сложнее всего просчитать того, кто сам еще не&nbsp;до&nbsp;конца понял, собрал он стрит или просто удачно разложил карты по&nbsp;цветам.</p><p>Перед началом каждой игры наш крупье проводит легкий и&nbsp;понятный брифинг. За&nbsp;15&nbsp;минут вы разберетесь в&nbsp;комбинациях и&nbsp;правилах, а&nbsp;по&nbsp;ходу вечера ведущий будет деликатно подсказывать, когда пора делать ход. В&nbsp;<span lang="en" translate="no">Poker Art Club</span> приходят не&nbsp;за&nbsp;математическими расчетами, а&nbsp;за&nbsp;красивой игрой и&nbsp;общением&nbsp;— так что смело садитесь за&nbsp;стол.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span class="faq__n" aria-hidden="true">03</span><span class="faq__q-text">В какой покер играете в&nbsp;клубе? Какой формат турниров?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Мы играем в&nbsp;классический Техасский Холдем (<span lang="en">No-Limit Texas Hold’em</span>)&nbsp;— «короля» среди карточных игр. Правила здесь просты, как рецепт идеального круассана, а&nbsp;глубина психологии бесконечна.</p><p>Обычно вечер проходит в&nbsp;формате дружеского турнира (<span lang="en">Sit&nbsp;&amp;&nbsp;Go</span> или многостоловый турнир&nbsp;— в&nbsp;зависимости от&nbsp;числа гостей). Все начинают с&nbsp;равным стеком фишек, блайнды (обязательные ставки) плавно растут, а&nbsp;напряжение за&nbsp;столом нарастает ровно настолько, чтобы не&nbsp;мешать наслаждаться ужином. Если кому-то не&nbsp;повезло выбыть раньше времени&nbsp;— скучать не&nbsp;придется: можно заказать ре-энтри (повторный вход на&nbsp;старте) или переместиться к&nbsp;бару обсудить раздачи.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q"><span class="faq__n" aria-hidden="true">04</span><span class="faq__q-text">Сколько стоит вечер?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Участие в&nbsp;открытых клубных вечерах стоит 1500&nbsp;₽ с&nbsp;персоны. Это стартовый набор турнирных фишек и&nbsp;участие в&nbsp;мероприятии. Это не&nbsp;ставка, а&nbsp;стоимость досугового мероприятия (заказ по&nbsp;меню и&nbsp;барной карте ART&nbsp;DE&nbsp;VIE оплачивается отдельно по&nbsp;вашему вкусу).</p><p>Если&nbsp;же вы хотите провести корпоратив или турнир для своей компании, стоимость зависит от&nbsp;количества гостей, длительности игры и&nbsp;ваших пожеланий к&nbsp;банкету. Напишите нам, сколько вас будет, и&nbsp;мы соберем идеальный сценарий под ваш бюджет.</p></div>
+          </details>
+        </div>
+      </div>
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "У вас азартные игры? На деньги? Это легально?", "acceptedAnswer": {"@type": "Answer", "text": "Вечера клуба Poker Art Club носят исключительно дружеский, культурно-досуговый характер и не предполагают денежных ставок или призовых фондов. Демонстрационные фишки являются собственностью Клуба и не имеют денежного номинала. Возрастное ограничение: 18+. Записываясь на игру, вы подтверждаете, что вам исполнилось 18 лет и что вы ознакомились с правилами клуба и публичной офертой. Договор заключается в клубе: акцептом оферты является подпись в документе о регистрации участников и получение клубного браслета. Ознакомиться с документами и офертой можно в разделе «Документы»."}}, {"@type": "Question", "name": "Я не умею играть в покер. Можно записаться на игру?", "acceptedAnswer": {"@type": "Answer", "text": "C’est magnifique! Вы — наш идеальный гость. Говорят, новичкам везет, а опытным игрокам сложнее всего просчитать того, кто сам еще не до конца понял, собрал он стрит или просто удачно разложил карты по цветам.Перед началом каждой игры наш крупье проводит легкий и понятный брифинг. За 15 минут вы разберетесь в комбинациях и правилах, а по ходу вечера ведущий будет деликатно подсказывать, когда пора делать ход. В Poker Art Club приходят не за математическими расчетами, а за красивой игрой и общением — так что смело садитесь за стол."}}, {"@type": "Question", "name": "В какой покер играете в клубе? Какой формат турниров?", "acceptedAnswer": {"@type": "Answer", "text": "Мы играем в классический Техасский Холдем (No-Limit Texas Hold’em) — «короля» среди карточных игр. Правила здесь просты, как рецепт идеального круассана, а глубина психологии бесконечна.Обычно вечер проходит в формате дружеского турнира (Sit & Go или многостоловый турнир — в зависимости от числа гостей). Все начинают с равным стеком фишек, блайнды (обязательные ставки) плавно растут, а напряжение за столом нарастает ровно настолько, чтобы не мешать наслаждаться ужином. Если кому-то не повезло выбыть раньше времени — скучать не придется: можно заказать ре-энтри (повторный вход на старте) или переместиться к бару обсудить раздачи."}}, {"@type": "Question", "name": "Сколько стоит вечер?", "acceptedAnswer": {"@type": "Answer", "text": "Участие в открытых клубных вечерах стоит 1500 ₽ с персоны. Это стартовый набор турнирных фишек и участие в мероприятии. Это не ставка, а стоимость досугового мероприятия (заказ по меню и барной карте ART DE VIE оплачивается отдельно по вашему вкусу).Если же вы хотите провести корпоратив или турнир для своей компании, стоимость зависит от количества гостей, длительности игры и ваших пожеланий к банкету. Напишите нам, сколько вас будет, и мы соберем идеальный сценарий под ваш бюджет."}}]}</script>
+    </section>
+
+  </main>
+
+  <!-- «Остались вопросы?» (по образцу quantum.moscow): чёрный блок, текст по центру, кнопка с обводкой,
+       по углам — крупные масти из вертикальных полос (золото и графит), едут сверху вниз двумя вертикальными лентами по краям, как у Quantum;
+       анимация идёт только пока блок на экране, при «уменьшить движение» — стоят.
+       Формы заявки пока нет — кнопка открывает меню мессенджеров (плавающая кнопка связи). -->
+  <section class="ask" aria-labelledby="ask-title" data-ask>
+    <span class="ask__rail ask__rail--l" aria-hidden="true"><span class="ask__track"><span class="ask__suit s-diamond c-g"></span><span class="ask__suit s-spade c-d"></span><span class="ask__suit s-heart c-g"></span><span class="ask__suit s-club c-d"></span><span class="ask__suit s-diamond c-g"></span><span class="ask__suit s-spade c-d"></span><span class="ask__suit s-heart c-g"></span><span class="ask__suit s-club c-d"></span></span></span>
+    <span class="ask__rail ask__rail--r" aria-hidden="true"><span class="ask__track"><span class="ask__suit s-club c-d"></span><span class="ask__suit s-heart c-g"></span><span class="ask__suit s-spade c-d"></span><span class="ask__suit s-diamond c-g"></span><span class="ask__suit s-club c-d"></span><span class="ask__suit s-heart c-g"></span><span class="ask__suit s-spade c-d"></span><span class="ask__suit s-diamond c-g"></span></span></span>
+    <div class="ask__inner">
+      <h2 class="ask__title" id="ask-title">Остались вопросы?</h2>
+      <p class="ask__text">Напишите нам&nbsp;— мы ответим на&nbsp;любой вопрос о&nbsp;клубе и&nbsp;поможем выбрать вечер.</p>
+      <a class="ask__btn" href="#signup" data-format="Вопрос о клубе">Написать нам</a>
+    </div>
+  </section>
+
+  <!-- Карта (наш обычный вариант: JS API 2.1 без ключа; грузится сам, если в куки-баннере выбрано «Принять все», иначе — по кнопке «Показать карту»; красная метка 44×58;
+       кнопка #loadMap видна только при ошибке загрузки). Координаты — от заказчика. -->
+  <section class="map-section" id="contacts" aria-label="Как нас найти">
+    <div class="map-wrap" data-lat="55.75175739467917" data-lon="37.40508795485809"
+         data-title="Poker Art Club · ART DE VIE" data-address="Москва, Осенний бульвар, 23">
+      <div class="map" id="map" hidden></div>
+      <div class="map-stub" id="map-stub">
+        <div class="map-stub__inner">
+          <p class="map-stub__text" data-map-note>Карта загружается с&nbsp;сервиса Яндекс Карты, который использует свои cookie.</p>
+          <button class="btn map-stub__btn" id="loadMap" type="button" hidden>Показать карту</button>
+        </div>
+      </div>
+    </div>
+    <div class="map-card">
+      <p class="map-card__kicker">Как нас найти</p>
+      <p class="map-card__title"><span lang="en" translate="no">Poker Art Club</span><br>в&nbsp;ресторане ART&nbsp;DE&nbsp;VIE</p>
+      <address class="map-card__addr">Москва, Осенний бульвар,&nbsp;23</address>
+      <a class="btn map-card__btn" href="https://yandex.ru/maps/?rtext=~55.751757,37.405088&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут<span class="visually-hidden"> (Яндекс Карты, в новой вкладке)</span></a>
+    </div>
+  </section>
+
+  <!-- Подвал по образцу poker-room-gto.ru: логотип и мессенджеры, навигация, документы, контакты; нижняя строка.
+       Адрес — от заказчика (30.11.2026). Телефон, часы, ссылки мессенджеров, реквизиты и файлы документов — ПРИШЛЁТ ПОЗЖЕ. -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="Poker Art Club — в начало страницы">
+          <img src="assets/images/logo.jpeg" width="826" height="330" alt="Poker Art Club" loading="lazy" decoding="async">
+        </a>
+        <p class="site-footer__tagline">Легальный развлекательный покер. Без денежных ставок.<br>Клуб интеллектуальных игр при ресторане ART&nbsp;DE&nbsp;VIE.</p>
+        <p class="site-footer__label">Мессенджеры</p>
+        <div class="site-footer__soc">
+          <a class="fsoc" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2aabee" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
+          <a class="fsoc" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" loading="lazy"></a>
+          <a class="fsoc" href="https://wa.me/74957813747" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+        </div>
+        <p class="site-footer__label">Социальные сети</p>
+        <div class="site-footer__soc">
+          <a class="fsoc" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e4405f" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Навигация по сайту">
+        <p class="site-footer__label">Навигация</p>
+        <ul class="site-footer__nav" role="list">
+          <li><a href="#about">О клубе</a></li>
+          <li><a href="#afisha">Афиша клуба</a></li>
+          <li><a href="#why">Почему мы</a></li>
+          <li><a href="#restaurant">Ресторан ART&nbsp;DE&nbsp;VIE</a></li>
+          <li><a href="#gallery">Атмосфера</a></li>
+          <li><a href="#private">Корпоративы</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#codex">Кодекс клуба</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col" id="documents">
+        <p class="site-footer__label">Документы</p>
+        <ul role="list">
+          <li><a href="docs/oferta.html">Правила клуба (публичная оферта)</a></li>
+          <li><a href="docs/privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="docs/consent.html">Согласие на обработку персональных данных</a></li>
+          <li><a href="docs/photo-video.html">Согласие на фото- и видеосъёмку</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <p class="site-footer__label">Контакты</p>
+        <p class="site-footer__place">ART&nbsp;DE&nbsp;VIE</p>
+        <address class="site-footer__addr">Москва, Осенний бульвар,&nbsp;23</address>
+        <!-- Телефон и часы работы — пришлёт заказчик -->
+        <a class="btn site-footer__btn" href="#signup" data-format="Открытый клубный вечер">Записаться на игру</a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy"><span class="age-mark" aria-label="Возрастное ограничение 18 плюс">18+</span><span>© <span data-year>2026</span> <span lang="en" translate="no">Poker Art Club</span> · Москва, Осенний бульвар,&nbsp;23</span></p>
+      <p class="site-footer__ip">ИП Титова Диана Валерьевна · ИНН 772901649503 · ОГРНИП 326774600887465</p>
+      <p class="site-footer__note">*Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;РФ</p>
+    </div>
+  </footer>
+
+  <!-- Модалка записи: открывают все ссылки href="#signup" (формат вечера — из data-format).
+       !!! Приёма заявок пока нет: data-endpoint пустой → форма честно сообщает, что не подключена, и предлагает мессенджеры.
+       Когда будет сервер/CRM — указать адрес в data-endpoint (POST, JSON). -->
+  <dialog class="signup" id="signup" aria-labelledby="signup-title" data-endpoint="">
+    <div class="signup__card">
+      <span class="signup__stripes" aria-hidden="true"></span>
+      <button class="signup__close" type="button" data-signup-close aria-label="Закрыть окно записи на игру"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+
+      <div class="signup__scroll">
+      <div class="signup__body" data-signup-form-wrap>
+          <span class="signup__idx signup__idx--tl" aria-hidden="true"><span>A</span><svg><use href="#suit-spade"/></svg></span>
+          <span class="signup__idx signup__idx--br" aria-hidden="true"><span>A</span><svg><use href="#suit-spade"/></svg></span>
+        <p class="signup__kicker"><span lang="en" translate="no">Poker Art Club</span> × ART&nbsp;DE&nbsp;VIE</p>
+        <h2 class="signup__title" id="signup-title">Запись на&nbsp;игру</h2>
+        <p class="signup__lead">Оставьте контакты&nbsp;— мы свяжемся, подтвердим дату и&nbsp;забронируем место за&nbsp;столом.</p>
+        <p class="signup__suits" aria-hidden="true"><svg><use href="#suit-spade"/></svg><svg class="is-red"><use href="#suit-heart"/></svg><svg><use href="#suit-club"/></svg><svg class="is-red"><use href="#suit-diamond"/></svg></p>
+
+        <form class="signup__form" novalidate data-signup-form>
+          <div class="field-row field-row--half">
+          <label class="field">
+            <span class="field__label">Ваше имя</span>
+            <input name="name" type="text" autocomplete="name" required placeholder="Имя…" maxlength="80">
+            <span class="field__error" data-error-for="name"></span>
+          </label>
+          <label class="field">
+            <span class="field__label">Телефон</span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (900) 000-00-00" maxlength="18">
+            <span class="field__error" data-error-for="phone"></span>
+          </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">Формат</span>
+              <select name="format">
+                <option>Открытый клубный вечер</option>
+                <option>Корпоратив</option>
+                <option>Первая игра (брифинг для новичков)</option>
+                <option>Вопрос о клубе</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Гостей</span>
+              <input name="guests" type="number" inputmode="numeric" min="1" max="60" value="1">
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Комментарий</span>
+            <textarea name="comment" rows="1" autocomplete="off" placeholder="Желаемая дата, повод, вопросы…" maxlength="600"></textarea>
+          </label>
+          <label class="check">
+            <input name="consent" type="checkbox" required>
+            <span>Согласен на&nbsp;обработку персональных данных по&nbsp;<a href="docs/privacy.html" target="_blank" rel="noopener">Политике конфиденциальности</a>, ознакомлен с&nbsp;<a href="docs/oferta.html" target="_blank" rel="noopener">правилами клуба</a>. Мне есть 18&nbsp;лет.</span>
+          </label>
+          <span class="field__error" data-error-for="consent"></span>
+          <button class="signup__submit" type="submit">Отправить заявку</button>
+          <p class="signup__status" role="status" aria-live="polite" data-signup-status></p>
+        </form>
+      </div>
+
+      <div class="signup__done" data-signup-done hidden tabindex="-1">
+        <p class="signup__kicker">Заявка принята</p>
+        <p class="signup__title">Merci!</p>
+        <p class="signup__lead">Мы свяжемся с&nbsp;вами в&nbsp;ближайшее время, чтобы подтвердить вечер.</p>
+        <button class="signup__submit" type="button" data-signup-close>Закрыть</button>
+      </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Куки-баннер. Сайт использует: необходимые (localStorage с выбором), сторонние cookie Яндекс Карт (только после согласия).
+       Аналитики нет; если появится Яндекс Метрика — подключать её только при выборе «Принять все» (pac-consent = all). -->
+  <section class="cookie" id="cookie" role="region" aria-label="Использование cookie" hidden>
+    <svg class="cookie__suit" aria-hidden="true" focusable="false"><use href="#suit-spade"/></svg>
+    <div class="cookie__body">
+      <p class="cookie__title">Мы используем cookie</p>
+      <p class="cookie__text">Необходимые&nbsp;— для работы сайта. Сервис Яндекс Карты ставит свои cookie, поэтому карта загрузится только с&nbsp;вашего согласия. Подробнее&nbsp;— в&nbsp;<a href="docs/privacy.html">Политике конфиденциальности</a>.</p>
+      <div class="cookie__actions">
+        <button class="cookie__btn cookie__btn--main" type="button" data-cookie="all">Принять все</button>
+        <button class="cookie__btn" type="button" data-cookie="necessary">Только необходимые</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Плавающая кнопка связи (наш обычный вариант, как в «Проплощадке»): по клику — мессенджеры с оригинальными иконками.
+       !!! ССЫЛКИ — ЗАГЛУШКИ: заменить реальными аккаунтами клуба. WhatsApp — по телефону из PDF-меню 2020 г. (подтвердить). -->
+  <div class="fab-wrap" data-fab>
+    <ul class="fab-menu" id="fab-menu" role="list" data-fab-menu hidden>
+      <li><a class="fab-item" href="https://t.me/" target="_blank" rel="noopener"><span class="fab-item-label">Telegram</span><span class="fab-item-icon"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="tg-g" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2aabee"/><stop offset="100%" stop-color="#229ed9"/></linearGradient></defs><path fill="url(#tg-g)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.04 128.04 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51s-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0"/><path fill="#fff" d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.640 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.920 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"/></svg></span></a></li>
+      <li><a class="fab-item" href="https://max.ru/" target="_blank" rel="noopener"><span class="fab-item-label">MAX</span><span class="fab-item-icon"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" decoding="async"></span></a></li>
+      <li><a class="fab-item" href="https://wa.me/74957813747" target="_blank" rel="noopener"><span class="fab-item-label">WhatsApp</span><span class="fab-item-icon fab-item-icon--wa"><svg class="fab-glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span></a></li>
+      <li><a class="fab-item" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="fab-item-label">Instagram*</span><span class="fab-item-icon fab-item-icon--ig"><svg class="fab-glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.9 5.9 0 0 0-2.124 1.388a5.9 5.9 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076s-.069 1.688-.063 4.947s.021 3.667.083 4.947c.061 1.277.264 2.149.563 2.911c.308.789.72 1.457 1.388 2.123a5.9 5.9 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552c1.278.056 1.689.069 4.947.063s3.668-.021 4.947-.082c1.28-.06 2.147-.265 2.91-.563a5.9 5.9 0 0 0 2.123-1.388a5.9 5.9 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912c.056-1.28.07-1.69.063-4.948c-.006-3.258-.02-3.667-.081-4.947c-.06-1.28-.264-2.148-.564-2.911a5.9 5.9 0 0 0-1.387-2.123a5.9 5.9 0 0 0-2.128-1.38c-.764-.294-1.636-.496-2.914-.55C15.647.009 15.236-.006 11.977 0S8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.7 3.7 0 0 1-1.382-.895a3.7 3.7 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228c-.06-1.264-.072-1.644-.08-4.848c-.006-3.204.006-3.583.061-4.848c.05-1.169.246-1.805.408-2.228c.216-.561.477-.96.895-1.382a3.7 3.7 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417c1.265-.06 1.644-.072 4.848-.08c3.203-.006 3.583.006 4.85.062c1.168.05 1.804.244 2.227.408c.56.216.96.475 1.382.895s.681.817.9 1.378c.165.422.362 1.056.417 2.227c.06 1.265.074 1.645.08 4.848c.005 3.203-.006 3.583-.061 4.848c-.051 1.17-.245 1.805-.408 2.23c-.216.56-.477.96-.896 1.38a3.7 3.7 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418c-1.266.06-1.645.072-4.85.079s-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442a1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024a6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16A4 4 0 0 1 8 12.008"/></svg></span></a></li>
+      <li class="fab-note">*Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;РФ</li>
+    </ul>
+    <button class="fab" type="button" aria-expanded="false" aria-controls="fab-menu" data-fab-toggle>
+      <svg class="fab-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <svg class="fab-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <span class="visually-hidden" data-fab-label>Связаться с нами</span>
+    </button>
+  </div>
+
+  <script src="assets/vendor/swiper/swiper-bundle.min.js" defer></script>
+  <script src="assets/vendor/fancybox/fancybox.umd.js" defer></script>
+  <script src="js/main.js?v=37" defer></script>
+</body>
+</html>

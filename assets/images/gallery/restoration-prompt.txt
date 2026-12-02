@@ -1,0 +1,4 @@
+Tool: built-in image_gen
+Targets: src/interior-1.png through src/interior-6.png
+
+Use case: precise-object-edit. Restore and upscale this low-resolution real restaurant interior photograph to a crisp high-resolution professional photograph, about 2400 pixels wide. Remove pixelation, JPEG artifacts and blur; reconstruct fine natural wood grain, fabric weave, glass edges, tableware and architectural detail faithfully. Keep the exact original room, furniture, objects, layout, camera angle, framing, colors and daylight. Do not redesign, add, remove or reposition anything. Preserve photographic realism and the original aspect ratio. No excessive sharpening, no artificial HDR, no added text or watermark. Output only the restored single photograph.
