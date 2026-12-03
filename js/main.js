@@ -34,7 +34,104 @@
   });
   mqDesktop.addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
-  /* Заставка с белой пикой убрана по правкам заказчика (02.12.2026): баннер с фото показывается сразу. */
+  /* ---------- Заставка: окно-пика раскрывается сама при открытии сайта (возвращена по просьбе заказчика 03.12.2026) ----------
+     1) белая вуаль с окном-пикой растягивается и открывает фото;
+     2) фото, как сданная карта, переезжает из центра на своё место;
+     3) проявляются заголовок и текст.
+     Запуск по времени (без прокрутки), один раз; кадры — только transform и opacity.
+     Не включается при «уменьшении движения» и если главный экран не помещается в окно. */
+  (function () {
+    var intro = $('[data-intro]');
+    if (!intro) return;
+    var stage = $('.intro__stage', intro);
+    var grid = $('.hero__grid', intro);
+    var card = $('.hero__card', intro);
+    var veil = $('.intro__veil', intro);
+    var fades = Array.prototype.slice.call(intro.querySelectorAll('[data-intro-fade]'));
+    var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    var HOLD = 250;       // короткая пауза на пике (заказчик: белый фон не должен висеть долго), мс
+    var DURATION = 2600;  // длительность раскрытия, мс
+    var HOLE_Y = 0.48;    // центр окна-пики по высоте сцены (как в CSS)
+    var on = false, done = false, started = false, raf = 0, cur = 0, timer = 0;
+    var g = {};
+
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    function measure() {
+      var sw = stage.clientWidth, sh = stage.clientHeight;
+      var holeH = Math.min(Math.min(sw, sh) * .5, 320);
+      veil.style.setProperty('--hole-h', holeH + 'px');
+      var keep = card.style.transform; card.style.transform = '';
+      var sr = stage.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      card.style.transform = keep;
+      g = {
+        dx: (sr.left + sw / 2) - (cr.left + cr.width / 2),
+        dy: (sr.top + sh * HOLE_Y) - (cr.top + cr.height / 2),
+        cover: 2.1 * Math.hypot(cr.width, cr.height) / holeH
+      };
+    }
+
+    function render(p) {
+      var a = clamp(p / .45);
+      veil.style.transform = 'scale(' + Math.pow(g.cover, a * a).toFixed(4) + ')';
+      veil.style.opacity = String(1 - clamp((a - .5) / .4));
+      var m = 1 - ease(clamp((p - .4) / .4));
+      card.style.transform = 'translate(' + (g.dx * m).toFixed(1) + 'px,' + (g.dy * m).toFixed(1) + 'px)';
+      var t = ease(clamp((p - .62) / .33));
+      fades.forEach(function (el, i) {
+        var ti = clamp(t * 1.25 - i * .25);
+        el.style.opacity = String(ti);
+        el.style.transform = 'translateY(' + ((1 - ti) * 16).toFixed(1) + 'px)';
+      });
+    }
+
+    function play() {
+      if (started || done) return;
+      started = true;
+      var t0 = performance.now();
+      (function step(now) {
+        cur = clamp((now - t0) / DURATION);
+        render(cur);
+        if (cur < 1) raf = requestAnimationFrame(step); else finish();
+      })(t0);
+    }
+    function finish() {
+      if (done) return;
+      done = true;
+      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      intro.classList.remove('is-on');
+      intro.classList.add('is-done');
+      [veil, card].concat(fades).forEach(function (el) { el.removeAttribute('style'); });
+      on = false;
+    }
+    function enable() {
+      intro.classList.add('is-on');
+      if (grid.scrollHeight > stage.clientHeight + 1) { intro.classList.remove('is-on'); return false; }
+      measure();
+      render(0);
+      on = true;
+      return true;
+    }
+    function start() {
+      document.documentElement.classList.remove('intro-wait');
+      if (done || on) return;
+      if (mqReduce.matches || !enable()) { done = true; return; }
+      // старт, когда фото готово (не дольше 1,5 с ожидания), плюс короткая пауза на пике
+      var img = $('img', card), go = function () { timer = setTimeout(play, HOLD); };
+      var waited = setTimeout(go, 800);
+      if (img && img.decode) img.decode().then(function () { clearTimeout(waited); go(); }, function () {});
+    }
+
+    // клавиатура или клик по баннеру до конца анимации — сразу показать главный экран
+    stage.addEventListener('focusin', function () { if (on) finish(); });
+    window.addEventListener('resize', function () { if (on && !started) { measure(); render(0); } });
+    mqReduce.addEventListener('change', function () { if (on) finish(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    setTimeout(start, 1200);   // страховка, если шрифты грузятся долго
+  })();
 
   /* ---------- Проявление блоков при прокрутке ---------- */
   (function () {
@@ -138,7 +235,7 @@
   var REVIEWS_TEST = true;
   var REVIEWS = [
     { name: 'Анна К.', rating: 5, meta: 'Открытый клубный вечер',
-      text: 'Никогда не играла в покер и боялась, что буду лишней. Крупье за пятнадцать минут всё объяснил, а дальше было просто весело. Обязательно придём ещё.' },
+      text: 'Никогда не играла в покер и боялась, что буду лишней. Ведущий за пятнадцать минут всё объяснил, а дальше было просто весело. Обязательно придём ещё.' },
     { name: 'Дмитрий С.', rating: 5, meta: 'Корпоратив, день рождения',
       text: 'Отмечали день рождения друга: свой стол, турнир только для нашей компании и ужин из ART DE VIE. Гости до сих пор вспоминают финальную раздачу.' },
     { name: 'Мария и Олег', rating: 4, meta: 'Открытый клубный вечер',
@@ -146,7 +243,7 @@
     { name: 'Игорь В.', rating: 5, meta: 'Корпоратив',
       text: 'Искали формат для команды без банкета ради банкета. Покер без ставок отлично сработал: азарт есть, а спорить не о чем, кроме репутации.' },
     { name: 'Екатерина Л.', rating: 5, meta: 'Открытый клубный вечер',
-      text: 'Кухня ART DE VIE и правильная тишина за столом. Отдельное спасибо за бордо — играть с ним действительно приятнее.' }
+      text: 'Кухня ART DE VIE и правильная тишина за столом. Отдельное спасибо за Бордо — играть с ним действительно приятнее.' }
   ];
   if (REVIEWS_TEST && window.console) console.warn('Poker Art Club: в блоке «Отзывы» стоят ТЕСТОВЫЕ отзывы — заменить реальными до запуска.');
 
@@ -242,7 +339,7 @@
       sc.onerror = function () { loading = false; retry.disabled = false; retry.hidden = false; retry.textContent = 'Повторить загрузку карты'; sc.remove(); };
       document.head.appendChild(sc);
     }
-    // карта ставит сторонние cookie: сама грузится только при согласии «Принять все», иначе — по кнопке
+    // карта ставит сторонние cookie: сама грузится только при согласии «Принять все», иначе — по кнопке (как в Политике конфиденциальности, раздел 08)
     retry.addEventListener('click', load);
     window.pacMapLoad = load;
     function decide() {
