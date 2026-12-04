@@ -37,7 +37,7 @@
   </script>
   <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="assets/vendor/fancybox/fancybox.css">
-  <link rel="stylesheet" href="css/style.css?v=102">
+  <link rel="stylesheet" href="css/style.css?v=108">
 </head>
 <body>
   <!-- Масти колоды: SVG, а не символы шрифта (на iOS ♠♥ превращаются в цветные эмодзи) -->
@@ -196,6 +196,28 @@
             </a>
           </li>
         </ul>
+
+        <!-- Расписание турниров — «скоро» (просьба заказчика 04.12.2026). Неделя из семи карт рубашкой вверх: дни ещё не «розданы».
+             Когда придёт расписание: заменить блок реальной таблицей турниров (день, время, формат). Часы клуба — от заказчика 04.12. -->
+        <div class="sched" id="schedule">
+          <div class="sched__text">
+            <h3 class="sched__title">Расписание турниров</h3>
+            <p class="sched__lead">Скоро опубликуем дни и&nbsp;время турниров. Клуб открыт с&nbsp;18:00 до&nbsp;02:00&nbsp;— ближайший вечер подтвердим при записи.</p>
+          </div>
+          <!-- !!! ПРИМЕР ДЛЯ ПОКАЗА (04.12): Ср/Пт/Сб — выдуманные турниры, чтобы было видно, как выглядит заполненная неделя.
+               До публикации — заменить реальным расписанием заказчика или вернуть все карты рубашкой (li aria-hidden со спейдом).
+               Турнир = li.is-on с a.sched__face: масть (сердце/ромб — класс sched__face--red), время, формат, aria-label целиком. -->
+          <ol class="sched__week" role="list" aria-label="Турниры на неделе">
+            <li aria-hidden="true"><span class="sched__card"><svg viewBox="0 0 100 120"><use href="#suit-spade"/></svg></span>Пн</li>
+            <li aria-hidden="true"><span class="sched__card"><svg viewBox="0 0 100 120"><use href="#suit-spade"/></svg></span>Вт</li>
+            <li class="is-on"><a class="sched__card sched__face sched__face--red" href="#signup" data-format="Открытый клубный вечер" aria-label="Среда, 19:00: Sit and Go. Записаться на игру"><svg class="sched__pip" viewBox="0 0 100 92" aria-hidden="true" focusable="false"><use href="#suit-heart"/></svg><span class="sched__time">19:00</span><span class="sched__fmt">Sit&nbsp;&amp; Go</span></a><span aria-hidden="true">Ср</span></li>
+            <li aria-hidden="true"><span class="sched__card"><svg viewBox="0 0 100 120"><use href="#suit-spade"/></svg></span>Чт</li>
+            <li class="is-on"><a class="sched__card sched__face" href="#signup" data-format="Открытый клубный вечер" aria-label="Пятница, 20:00: Турнир клуба. Записаться на игру"><svg class="sched__pip" viewBox="0 0 100 118" aria-hidden="true" focusable="false"><use href="#suit-club"/></svg><span class="sched__time">20:00</span><span class="sched__fmt">Турнир клуба</span></a><span aria-hidden="true">Пт</span></li>
+            <li class="is-on"><a class="sched__card sched__face sched__face--red" href="#signup" data-format="Открытый клубный вечер" aria-label="Суббота, 18:00: Открытый клубный вечер. Записаться на игру"><svg class="sched__pip" viewBox="0 0 100 124" aria-hidden="true" focusable="false"><use href="#suit-diamond"/></svg><span class="sched__time">18:00</span><span class="sched__fmt">Открытый вечер</span></a><span aria-hidden="true">Сб</span></li>
+            <li aria-hidden="true"><span class="sched__card"><svg viewBox="0 0 100 120"><use href="#suit-spade"/></svg></span>Вс</li>
+          </ol>
+          <a class="btn sched__btn" href="#signup" data-format="Открытый клубный вечер">Записаться на игру</a>
+        </div>
       </div>
     </section>
 
@@ -659,13 +681,14 @@
       <p class="map-card__kicker">Как нас найти</p>
       <p class="map-card__title"><span lang="en" translate="no">Poker Art Club</span><br>в&nbsp;ресторане ART&nbsp;DE&nbsp;VIE</p>
       <address class="map-card__addr">Москва, Осенний бульвар,&nbsp;23</address>
+      <p class="map-card__hours">С&nbsp;18:00 до&nbsp;02:00 по&nbsp;расписанию турниров</p>
       <a class="map-card__tel" href="tel:+79035255565">8 (903) 525-55-65</a>
       <a class="btn map-card__btn" href="https://yandex.ru/maps/?rtext=~55.751757,37.405088&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут<span class="visually-hidden"> (Яндекс Карты, в новой вкладке)</span></a>
     </div>
   </section>
 
   <!-- Подвал по образцу poker-room-gto.ru: логотип и мессенджеры, навигация, документы, контакты; нижняя строка.
-       Адрес — от заказчика (30.11.2026). Телефон — от заказчика (02.12.2026). Часы, ссылки Telegram/MAX (Instagram убран по правкам 03.12), реквизиты и файлы документов — ПРИШЛЁТ ПОЗЖЕ. -->
+       Адрес — от заказчика (30.11.2026). Телефон — от заказчика (02.12.2026). Часы — от заказчика (04.12.2026). Telegram/MAX скрыты: ссылок пока нет (04.12). Instagram убран по правкам 03.12. Положение и Прейскурант — ПРИШЛЁТ ПОЗЖЕ. -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__brand">
@@ -675,8 +698,10 @@
         <p class="site-footer__tagline">Легальный развлекательный покер. Без денежных ставок.<br>Клуб интеллектуальных игр при ресторане ART&nbsp;DE&nbsp;VIE.</p>
         <p class="site-footer__label">Мессенджеры</p>
         <div class="site-footer__soc">
-          <a class="fsoc" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2aabee" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
-          <a class="fsoc" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" loading="lazy"></a>
+          <!-- Telegram: ссылки пока нет (заказчик, 04.12) — вернуть с реальным адресом
+          <a class="fsoc" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2aabee" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a> -->
+          <!-- MAX: ссылки пока нет (заказчик, 04.12)
+          <a class="fsoc" href="https://max.ru/" target="_blank" rel="noopener" aria-label="MAX"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" loading="lazy"></a> -->
           <a class="fsoc" href="https://wa.me/79035255565" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
         </div>
       </div>
@@ -711,6 +736,7 @@
         <p class="site-footer__label">Контакты</p>
         <p class="site-footer__place">ART&nbsp;DE&nbsp;VIE</p>
         <address class="site-footer__addr">Москва, Осенний бульвар,&nbsp;23</address>
+        <p class="site-footer__hours">С&nbsp;18:00 до&nbsp;02:00 по&nbsp;расписанию турниров</p>
         <a class="site-footer__tel" href="tel:+79035255565">8 (903) 525-55-65</a>
         <a class="btn site-footer__btn" href="#signup" data-format="Открытый клубный вечер">Записаться на игру</a>
       </div>
@@ -805,11 +831,13 @@
   </section>
 
   <!-- Плавающая кнопка связи (наш обычный вариант, как в «Проплощадке»): по клику — мессенджеры с оригинальными иконками.
-       !!! ССЫЛКИ — ЗАГЛУШКИ: заменить реальными аккаунтами клуба. WhatsApp — по телефону клуба 8 903 525-55-65 (уточнить, есть ли на нём WhatsApp). -->
+       !!! ССЫЛКИ — ЗАГЛУШКИ: заменить реальными аккаунтами клуба. WhatsApp — по телефону клуба 8 903 525-55-65 (WhatsApp на номере будет — подтвердила 04.12). -->
   <div class="fab-wrap" data-fab>
     <ul class="fab-menu" id="fab-menu" role="list" data-fab-menu hidden>
-      <li><a class="fab-item" href="https://t.me/" target="_blank" rel="noopener"><span class="fab-item-label">Telegram</span><span class="fab-item-icon"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="tg-g" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2aabee"/><stop offset="100%" stop-color="#229ed9"/></linearGradient></defs><path fill="url(#tg-g)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.04 128.04 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51s-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0"/><path fill="#fff" d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.640 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.920 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"/></svg></span></a></li>
-      <li><a class="fab-item" href="https://max.ru/" target="_blank" rel="noopener"><span class="fab-item-label">MAX</span><span class="fab-item-icon"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" decoding="async"></span></a></li>
+      <!-- Telegram: ссылки пока нет (заказчик, 04.12)
+      <li><a class="fab-item" href="https://t.me/" target="_blank" rel="noopener"><span class="fab-item-label">Telegram</span><span class="fab-item-icon"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="tg-g" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2aabee"/><stop offset="100%" stop-color="#229ed9"/></linearGradient></defs><path fill="url(#tg-g)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.04 128.04 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51s-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0"/><path fill="#fff" d="M57.94 126.648q55.98-24.384 74.64-32.152c35.56-14.786 42.94-17.354 47.76-17.441c1.06-.017 3.42.245 4.96 1.49c1.28 1.05 1.640 2.47 1.82 3.467c.16.996.38 3.266.2 5.038c-1.920 20.24-10.26 69.356-14.5 92.026c-1.78 9.592-5.32 12.808-8.74 13.122c-7.44.684-13.08-4.912-20.28-9.63c-11.26-7.386-17.62-11.982-28.56-19.188c-12.64-8.328-4.44-12.906 2.76-20.386c1.88-1.958 34.64-31.748 35.26-34.45c.08-.338.16-1.598-.6-2.262c-.74-.666-1.84-.438-2.64-.258c-1.14.256-19.12 12.152-54 35.686c-5.1 3.508-9.72 5.218-13.88 5.128c-4.56-.098-13.36-2.584-19.9-4.708c-8-2.606-14.38-3.984-13.82-8.41c.28-2.304 3.46-4.662 9.52-7.072"/></svg></span></a></li> -->
+      <!-- MAX: ссылки пока нет (заказчик, 04.12)
+      <li><a class="fab-item" href="https://max.ru/" target="_blank" rel="noopener"><span class="fab-item-label">MAX</span><span class="fab-item-icon"><img src="assets/images/icons/max.webp" width="250" height="250" alt="" decoding="async"></span></a></li> -->
       <li><a class="fab-item" href="https://wa.me/79035255565" target="_blank" rel="noopener"><span class="fab-item-label">WhatsApp</span><span class="fab-item-icon fab-item-icon--wa"><svg class="fab-glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span></a></li>
     </ul>
     <button class="fab" type="button" aria-expanded="false" aria-controls="fab-menu" data-fab-toggle>

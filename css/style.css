@@ -364,6 +364,67 @@ p { text-wrap: pretty; }
   .event { aspect-ratio: 4 / 3.6; }
 }
 
+/* ---------- Расписание турниров — скоро (внутри Афиши) ----------
+   Чёрная плашка цвета логотипа — как табло турниров в клубе. Сетка повторяет Афишу (3fr / 9fr),
+   чтобы текст стоял под заголовком, а неделя — под лентой. Семь карт рубашкой вверх: дни ещё не розданы. */
+.sched {
+  grid-column: 1 / -1; margin-top: clamp(32px, 4vw, 56px);
+  display: grid; grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr); column-gap: clamp(24px, 3vw, 48px); align-items: center;
+  grid-template-areas: "text week" "btn week";
+  --sched-pad: clamp(28px, 3.2vw, 48px);
+  padding: var(--sched-pad); background: var(--noir); color: var(--bg);
+}
+.sched__title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem); line-height: 1.05; color: var(--gold-light); text-wrap: balance; }
+.sched__lead { margin-top: 12px; max-width: 34ch; font-size: 1.0625rem; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.sched__text { grid-area: text; align-self: end; }
+.sched__week { grid-area: week; }
+.sched__btn { grid-area: btn; justify-self: start; align-self: start; margin-top: 24px; background: var(--gold); border-color: var(--gold); color: var(--noir); }
+.sched__btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.sched__btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.sched__week {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 18px);
+}
+.sched__week li { display: grid; justify-items: center; gap: 10px; font-size: 1rem; color: rgba(255, 255, 255, .7); }
+.sched__card {
+  position: relative; display: grid; place-items: center; width: 100%; max-width: 112px; aspect-ratio: 5 / 7;
+  border: 1px solid rgba(205, 168, 118, .55); border-radius: 6px; background: #14110e;
+}
+.sched__card::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(205, 168, 118, .22); border-radius: 3px; }
+.sched__card svg { width: 30%; fill: var(--gold); opacity: .75; }
+/* день с турниром — карта лицом вверх: масть, время, формат; вся карта ведёт на запись */
+.sched__week li.is-on { color: var(--gold-light); }
+.sched__face {
+  align-content: center; gap: 6px; padding: 10px 6px; border-color: var(--gold); background: #fbf8f2; color: var(--noir);
+  text-align: center; text-decoration: none; transition: transform .25s var(--ease);
+}
+.sched__face::before { content: none; }
+.sched__card svg.sched__pip { position: absolute; top: 9px; left: 9px; width: 18%; max-width: 16px; fill: var(--noir); opacity: 1; }
+.sched__face--red svg.sched__pip { fill: #c8102e; }
+.sched__time { font-size: clamp(1.25rem, .9rem + .7vw, 1.625rem); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.sched__fmt { font-size: .8125rem; line-height: 1.15; color: #5c544b; text-wrap: balance; }
+.sched__face:hover { transform: translateY(-4px); }
+.sched__face:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sched__face { transition: none; } .sched__face:hover { transform: none; } }
+@media (max-width: 1279px) {
+  .sched { grid-template-columns: 1fr; row-gap: 28px; grid-template-areas: "text" "week" "btn"; }
+  .sched__btn { margin-top: 0; }
+  .sched__lead { max-width: 52ch; }
+}
+@media (max-width: 559px) {
+  /* на телефоне неделя листается вбок, как лента Афиши: в узкой карте не поместится время и формат */
+  .sched__week {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 92px; gap: 10px;
+    margin-inline: calc(var(--sched-pad) * -1); padding: 4px var(--sched-pad) 0; scroll-padding-inline: var(--sched-pad);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .sched__week::-webkit-scrollbar { display: none; }
+  .sched__week li { scroll-snap-align: start; }
+  .sched__week li { font-size: .875rem; gap: 6px; }
+  .sched__card { border-radius: 4px; }
+  .sched__card::before { inset: 3px; border-radius: 2px; }
+}
+
 /* ---------- 3. Почему выбирают нас: настоящие карты на тёмном сукне ----------
    Лицо — оригинальное изображение карты (не рисуем сами), оборот — текст заказчика.
    Переворот rotateY: наведение (только на устройствах с мышью), .is-flipped по нажатию/клавиатуре.
@@ -887,6 +948,7 @@ p { text-wrap: pretty; }
 .map-card__kicker { font-size: .875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .map-card__title { margin-top: 12px; font-size: 1.75rem; line-height: 1.1; text-transform: uppercase; }
 .map-card__addr { margin-top: 14px; font-style: normal; font-size: 1.125rem; color: rgba(255, 255, 255, .85); }
+.map-card__hours { margin-top: 4px; font-size: 1rem; color: rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
 .map-card__btn { margin-top: 22px; min-height: 48px; padding: 0 24px; border-radius: 0; background: var(--gold); border-color: var(--gold); color: var(--noir); letter-spacing: .06em; text-transform: uppercase; }
 .map-card__btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
 @media (max-width: 719px) {
@@ -1061,6 +1123,7 @@ p { text-wrap: pretty; }
 .site-footer__col a:not(.btn):hover { color: var(--gold-light); }
 .site-footer__place { font-size: 1.125rem; font-weight: 500; letter-spacing: .04em; color: var(--gold-light); }
 .site-footer__addr { margin-top: 8px; font-style: normal; font-size: 1.0625rem; line-height: 1.5; }
+.site-footer__hours { margin-top: 4px; font-size: 1rem; line-height: 1.5; opacity: .75; font-variant-numeric: tabular-nums; }
 .site-footer__btn { margin-top: 24px; min-height: 48px; padding: 0 28px; border-radius: 0; background: var(--gold); border-color: var(--gold); color: var(--noir); letter-spacing: .08em; text-transform: uppercase; }
 .site-footer__btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
 .site-footer__bottom {
